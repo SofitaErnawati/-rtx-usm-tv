@@ -19,9 +19,23 @@ def get_waktu_sekarang():
         "Thursday": "Kamis", "Friday": "Jumat",
         "Saturday": "Sabtu", "Sunday": "Minggu"
     }
-    sekarang = datetime.datetime.now()
-    nama_hari = hari_dict[sekarang.strftime("%A")]
-    return sekarang.strftime(f"{nama_hari}, %d %B %Y | %H:%M:%S WIB")
+    bulan_dict = {
+        "January": "Januari", "February": "Februari", "March": "Maret", "April": "April",
+        "May": "Mei", "June": "Juni", "July": "Juli", "August": "Agustus",
+        "September": "September", "October": "Oktober", "November": "November", "December": "Desember"
+    }
+    
+    # Kunci zona waktu agar selalu WIB (GMT+7)
+    sekarang = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7)
+    
+    nama_hari = hari_dict.get(sekarang.strftime("%A"), sekarang.strftime("%A"))
+    nama_bulan = bulan_dict.get(sekarang.strftime("%B"), sekarang.strftime("%B"))
+    
+    tanggal = sekarang.strftime("%d")
+    tahun = sekarang.strftime("%Y")
+    jam = sekarang.strftime("%H:%M:%S")
+    
+    return f"{nama_hari}, {tanggal} {nama_bulan} {tahun} | {jam} WIB"
 
 if 'app_ready' not in st.session_state:
     st.session_state.app_ready = False
